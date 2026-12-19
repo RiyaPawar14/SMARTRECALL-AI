@@ -1,0 +1,75 @@
+================================================================================
+SMARTRECALL AI - MODEL TRAINING & EVALUATION REPORT
+================================================================================
+
+1. DATASET & LEAKAGE-FREE CAUSAL SETUP
+   Total Sequential Prediction Samples : 278,942
+   Total Students Covered              : 4,027
+   Target Variable (y)                 : Next chronological interaction correctness (0/1)
+   Feature Policy                      : Strictly causal features computed from interactions 1..k-1
+                                         only; concept baseline accuracy fit strictly on train split.
+
+2. EVALUATION STRATEGY 1: CHRONOLOGICAL WITHIN-STUDENT SPLIT
+   Train Samples (earlier 80% + short) : 222,642
+   Test Samples (future 20% per user)  : 56,300
+
+   Model / Split : Logistic Regression (Chronological Test)
+   Test Samples  : 56,300 (Positive Rate: 64.76%)
+   Accuracy      : 0.7231 (72.31%)
+   Precision     : 0.7275
+   Recall        : 0.9151
+   F1-Score      : 0.8106
+   ROC-AUC       : 0.7424
+   Confusion Mat : [[TN=7,344, FP=12,496], [FN=3,094, TP=33,366]]
+
+   Model / Split : Random Forest (Chronological Test)
+   Test Samples  : 56,300 (Positive Rate: 64.76%)
+   Accuracy      : 0.7313 (73.13%)
+   Precision     : 0.7335
+   Recall        : 0.9190
+   F1-Score      : 0.8158
+   ROC-AUC       : 0.7553
+   Confusion Mat : [[TN=7,666, FP=12,174], [FN=2,955, TP=33,505]]
+
+3. EVALUATION STRATEGY 2: UNSEEN-STUDENT GENERALIZATION SPLIT (20% HELD-OUT USERS)
+   Train Samples (80% of students)     : 222,066
+   Test Samples (20% unseen students)  : 56,876
+
+   Model / Split : Logistic Regression (Unseen-Student Test)
+   Test Samples  : 56,876 (Positive Rate: 65.38%)
+   Accuracy      : 0.7239 (72.39%)
+   Precision     : 0.7340
+   Recall        : 0.9060
+   F1-Score      : 0.8110
+   ROC-AUC       : 0.7319
+   Confusion Mat : [[TN=7,482, FP=12,211], [FN=3,494, TP=33,689]]
+
+   Model / Split : Random Forest (Unseen-Student Test)
+   Test Samples  : 56,876 (Positive Rate: 65.38%)
+   Accuracy      : 0.7318 (73.18%)
+   Precision     : 0.7370
+   Recall        : 0.9168
+   F1-Score      : 0.8172
+   ROC-AUC       : 0.7477
+   Confusion Mat : [[TN=7,531, FP=12,162], [FN=3,093, TP=34,090]]
+
+4. RANDOM FOREST FEATURE IMPORTANCES
+   - hist_concept_accuracy         : 0.14842
+   - concept_baseline_accuracy     : 0.10351
+   - recent_streak                 : 0.09787
+   - recent_accuracy_5             : 0.09400
+   - hist_student_accuracy         : 0.09377
+   - hist_first_action_hint_rate   : 0.04922
+   - prev_response_time_ms         : 0.04860
+   - hist_avg_hint_ratio           : 0.04681
+   - hist_avg_hints                : 0.04579
+   - prev_hint_ratio               : 0.03937
+   - hist_avg_response_time_ms     : 0.03618
+   - hist_avg_attempts             : 0.03583
+   - prev_correct                  : 0.03415
+   - hist_student_interactions     : 0.03353
+   - prev_concept_opportunities    : 0.03323
+   - prev_hint_count               : 0.02891
+   - prev_attempts                 : 0.01627
+   - has_seen_concept              : 0.01453
+================================================================================

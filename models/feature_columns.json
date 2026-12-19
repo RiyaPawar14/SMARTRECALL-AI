@@ -1,0 +1,20 @@
+[
+  "prev_correct",
+  "hist_student_accuracy",
+  "hist_student_interactions",
+  "recent_accuracy_5",
+  "recent_streak",
+  "hist_concept_accuracy",
+  "has_seen_concept",
+  "prev_concept_opportunities",
+  "prev_attempts",
+  "hist_avg_attempts",
+  "prev_hint_count",
+  "hist_avg_hints",
+  "prev_hint_ratio",
+  "hist_avg_hint_ratio",
+  "prev_response_time_ms",
+  "hist_avg_response_time_ms",
+  "hist_first_action_hint_rate",
+  "concept_baseline_accuracy"
+]

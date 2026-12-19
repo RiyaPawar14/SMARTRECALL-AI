@@ -1,0 +1,413 @@
+{
+  "total_samples": 278942,
+  "total_students": 4027,
+  "global_train_accuracy": 0.6627859972511925,
+  "feature_columns": [
+    "prev_correct",
+    "hist_student_accuracy",
+    "hist_student_interactions",
+    "recent_accuracy_5",
+    "recent_streak",
+    "hist_concept_accuracy",
+    "has_seen_concept",
+    "prev_concept_opportunities",
+    "prev_attempts",
+    "hist_avg_attempts",
+    "prev_hint_count",
+    "hist_avg_hints",
+    "prev_hint_ratio",
+    "hist_avg_hint_ratio",
+    "prev_response_time_ms",
+    "hist_avg_response_time_ms",
+    "hist_first_action_hint_rate",
+    "concept_baseline_accuracy"
+  ],
+  "feature_importances": [
+    {
+      "feature": "hist_concept_accuracy",
+      "importance": 0.148424
+    },
+    {
+      "feature": "concept_baseline_accuracy",
+      "importance": 0.103511
+    },
+    {
+      "feature": "recent_streak",
+      "importance": 0.09787
+    },
+    {
+      "feature": "recent_accuracy_5",
+      "importance": 0.093997
+    },
+    {
+      "feature": "hist_student_accuracy",
+      "importance": 0.093774
+    },
+    {
+      "feature": "hist_first_action_hint_rate",
+      "importance": 0.049223
+    },
+    {
+      "feature": "prev_response_time_ms",
+      "importance": 0.048601
+    },
+    {
+      "feature": "hist_avg_hint_ratio",
+      "importance": 0.046808
+    },
+    {
+      "feature": "hist_avg_hints",
+      "importance": 0.045791
+    },
+    {
+      "feature": "prev_hint_ratio",
+      "importance": 0.039372
+    },
+    {
+      "feature": "hist_avg_response_time_ms",
+      "importance": 0.036176
+    },
+    {
+      "feature": "hist_avg_attempts",
+      "importance": 0.035831
+    },
+    {
+      "feature": "prev_correct",
+      "importance": 0.034153
+    },
+    {
+      "feature": "hist_student_interactions",
+      "importance": 0.033532
+    },
+    {
+      "feature": "prev_concept_opportunities",
+      "importance": 0.033228
+    },
+    {
+      "feature": "prev_hint_count",
+      "importance": 0.028913
+    },
+    {
+      "feature": "prev_attempts",
+      "importance": 0.01627
+    },
+    {
+      "feature": "has_seen_concept",
+      "importance": 0.014525
+    }
+  ],
+  "metrics": {
+    "logistic_regression_chronological": {
+      "label": "Logistic Regression (Chronological Test)",
+      "n_samples": 56300,
+      "positive_rate": 0.6476021314387211,
+      "accuracy": 0.7230905861456484,
+      "precision": 0.7275304173389734,
+      "recall": 0.9151398793198026,
+      "f1_score": 0.8106217050120259,
+      "roc_auc": 0.7424369448180065,
+      "confusion_matrix": [
+        [
+          7344,
+          12496
+        ],
+        [
+          3094,
+          33366
+        ]
+      ]
+    },
+    "random_forest_chronological": {
+      "label": "Random Forest (Chronological Test)",
+      "n_samples": 56300,
+      "positive_rate": 0.6476021314387211,
+      "accuracy": 0.7312788632326821,
+      "precision": 0.7334880360778476,
+      "recall": 0.9189522764673614,
+      "f1_score": 0.8158122207477568,
+      "roc_auc": 0.7553334361396934,
+      "confusion_matrix": [
+        [
+          7666,
+          12174
+        ],
+        [
+          2955,
+          33505
+        ]
+      ]
+    },
+    "logistic_regression_unseen_students": {
+      "label": "Logistic Regression (Unseen-Student Test)",
+      "n_samples": 56876,
+      "positive_rate": 0.6537555383641607,
+      "accuracy": 0.7238729868485829,
+      "precision": 0.7339651416122004,
+      "recall": 0.906032326600866,
+      "f1_score": 0.8109721603697507,
+      "roc_auc": 0.7318912262593968,
+      "confusion_matrix": [
+        [
+          7482,
+          12211
+        ],
+        [
+          3494,
+          33689
+        ]
+      ]
+    },
+    "random_forest_unseen_students": {
+      "label": "Random Forest (Unseen-Student Test)",
+      "n_samples": 56876,
+      "positive_rate": 0.6537555383641607,
+      "accuracy": 0.7317849356494831,
+      "precision": 0.7370492086828677,
+      "recall": 0.9168168248930963,
+      "f1_score": 0.8171630610655001,
+      "roc_auc": 0.7477490380167511,
+      "confusion_matrix": [
+        [
+          7531,
+          12162
+        ],
+        [
+          3093,
+          34090
+        ]
+      ]
+    }
+  },
+  "concept_baseline_by_skill_id": {
+    "1": 0.7181668313224122,
+    "2": 0.5089172584070579,
+    "4": 0.7104021921509188,
+    "5": 0.6024903993031979,
+    "8": 0.8488584586651595,
+    "9": 0.6373365339738905,
+    "10": 0.741972697536984,
+    "11": 0.7028568111759963,
+    "12": 0.43445880641053136,
+    "13": 0.5137191726124315,
+    "15": 0.6875099999038878,
+    "16": 0.5333293132372471,
+    "17": 0.5244118234262255,
+    "18": 0.7141769205089025,
+    "21": 0.5881834053311132,
+    "22": 0.7216342420077565,
+    "24": 0.8916246621895944,
+    "25": 0.684203248478497,
+    "26": 0.7724165171394222,
+    "27": 0.653419966518055,
+    "32": 0.9386416068974279,
+    "34": 0.5514974884724532,
+    "35": 0.55740222857351,
+    "39": 0.6922479539597975,
+    "40": 0.7046076754314384,
+    "42": 0.6695558544454979,
+    "43": 0.6025327247738113,
+    "46": 0.7361085317161427,
+    "47": 0.6409912409841781,
+    "48": 0.5904366651395514,
+    "49": 0.7536706788899122,
+    "50": 0.807631714760427,
+    "51": 0.8055850629373836,
+    "54": 0.6848410365015607,
+    "58": 0.7995220426942197,
+    "61": 0.675248178638348,
+    "63": 0.8001873406190652,
+    "65": 0.6546548402336357,
+    "67": 0.6633953979930002,
+    "70": 0.6197323993486605,
+    "74": 0.6267197868588903,
+    "75": 0.823452618083181,
+    "76": 0.41906679913442674,
+    "77": 0.5974319560044458,
+    "79": 0.6505163956881387,
+    "80": 0.6885654997709327,
+    "81": 0.47454137466262525,
+    "82": 0.7585871980043065,
+    "83": 0.6501466281718977,
+    "84": 0.7834842710932607,
+    "85": 0.8395099443019374,
+    "86": 0.7476651332141299,
+    "91": 0.6648676459850147,
+    "92": 0.5266093954313752,
+    "94": 0.6176830946818683,
+    "96": 0.6764565257355616,
+    "97": 0.5183205850976773,
+    "99": 0.718814999375271,
+    "101": 0.6612364894887471,
+    "104": 0.47341856946513744,
+    "105": 0.6881293809284165,
+    "110": 0.8434149436657973,
+    "163": 0.592247644200106,
+    "165": 0.45348745044141026,
+    "166": 0.38266973744904914,
+    "173": 0.8064185907749838,
+    "203": 0.419919244245733,
+    "204": 0.38352305038155804,
+    "217": 0.45231146005644773,
+    "276": 0.7596845923539565,
+    "277": 0.6024326308168516,
+    "278": 0.5758698235791135,
+    "279": 0.7839452726339947,
+    "280": 0.670846583598055,
+    "290": 0.4160305136166951,
+    "292": 0.14885494142032626,
+    "293": 0.5272771426504657,
+    "294": 0.4900429261561227,
+    "295": 0.8703369806134326,
+    "296": 0.8451093778589087,
+    "297": 0.7033715840897028,
+    "298": 0.8375708947277193,
+    "299": 0.3591631341232233,
+    "301": 0.5489040812404944,
+    "303": 0.5802437842131069,
+    "307": 0.8672554521253538,
+    "308": 0.6250046961781806,
+    "309": 0.5827906615173168,
+    "310": 0.6033385760995372,
+    "311": 0.6827419630663091,
+    "312": 0.7572740112453717,
+    "314": 0.5677321664375994,
+    "317": 0.7462026527807339,
+    "322": 0.5606282942224479,
+    "323": 0.8915969335755421,
+    "324": 0.665114398900477,
+    "325": 0.46399071674234244,
+    "331": 0.6252199978855326,
+    "333": 0.6995024712924028,
+    "334": 0.635654997709327,
+    "340": 0.7501634270006814,
+    "343": 0.6649027260232693,
+    "346": 0.6962785997251193,
+    "348": 0.650228797800954,
+    "350": 0.2099596221228665,
+    "356": 0.40146631434273283,
+    "362": 0.6553233678423563,
+    "365": 0.5904366651395514,
+    "367": 0.5600444066243612,
+    "368": 0.6446487452123092,
+    "371": 0.5806054227970144,
+    "378": 0.6771901983114162
+  },
+  "concept_baseline_by_skill_name": {
+    "Box and Whisker": 0.7181668313224122,
+    "Circle Graph": 0.5089172584070579,
+    "Histogram as Table or Graph": 0.7104021921509188,
+    "Number Line": 0.6024903993031979,
+    "Scatter Plot": 0.8488584586651595,
+    "Stem and Leaf Plot": 0.6373365339738905,
+    "Table": 0.741972697536984,
+    "Venn Diagram": 0.7028568111759963,
+    "Mean": 0.43445880641053136,
+    "Median": 0.5137191726124315,
+    "Range": 0.6875099999038878,
+    "Counting Methods": 0.5333293132372471,
+    "Probability of Two Distinct Events": 0.5244118234262255,
+    "Probability of a Single Event": 0.7141769205089025,
+    "Interior Angles Figures with More than 3 Sides": 0.5881834053311132,
+    "Interior Angles Triangle": 0.7216342420077565,
+    "Congruence": 0.8916246621895944,
+    "Complementary and Supplementary Angles": 0.684203248478497,
+    "Angles on Parallel Lines Cut by a Transversal": 0.7724165171394222,
+    "Pythagorean Theorem": 0.653419966518055,
+    "Nets of 3D Figures": 0.9386416068974279,
+    "Unit Conversion Within a System": 0.5514974884724532,
+    "Effect of Changing Dimensions of a Shape Prportionally": 0.55740222857351,
+    "Area Circle": 0.6922479539597975,
+    "Circumference ": 0.7046076754314384,
+    "Perimeter of a Polygon": 0.6695558544454979,
+    "Reading a Ruler or Scale": 0.6025327247738113,
+    "Calculations with Similar Figures": 0.7361085317161427,
+    "Conversion of Fraction Decimals Percents": 0.6409912409841781,
+    "Equivalent Fractions": 0.5904366651395514,
+    "Ordering Positive Decimals": 0.7536706788899122,
+    "Ordering Fractions": 0.807631714760427,
+    "Ordering Integers": 0.8055850629373836,
+    "Rounding": 0.6848410365015607,
+    "Addition Whole Numbers": 0.7995220426942197,
+    "Division Fractions": 0.675248178638348,
+    "Estimation": 0.8001873406190652,
+    "Least Common Multiple": 0.6546548402336357,
+    "Multiplication Fractions": 0.6633953979930002,
+    "Percent Of": 0.6197323993486605,
+    "Subtraction Whole Numbers": 0.6267197868588903,
+    "Square Root": 0.823452618083181,
+    "Skill_76": 0.41906679913442674,
+    "Finding Percents": 0.5974319560044458,
+    "Proportion": 0.6505163956881387,
+    "Scale Factor": 0.6885654997709327,
+    "Unit Rate": 0.47454137466262525,
+    "Scientific Notation": 0.7585871980043065,
+    "Divisibility Rules": 0.6501466281718977,
+    "Prime Number": 0.7834842710932607,
+    "Absolute Value": 0.592247644200106,
+    "Exponents": 0.7476651332141299,
+    "Skill_91": 0.6648676459850147,
+    "Pattern Finding ": 0.5266093954313752,
+    "Skill_94": 0.6176830946818683,
+    "Skill_96": 0.6764565257355616,
+    "Skill_97": 0.5183205850976773,
+    "Skill_99": 0.718814999375271,
+    "Skill_101": 0.6612364894887471,
+    "Skill_104": 0.47341856946513744,
+    "Skill_105": 0.6881293809284165,
+    "D.4.8-understanding-concept-of-probabilities": 0.8434149436657973,
+    "Algebraic Simplification": 0.45348745044141026,
+    "Algebraic Solving": 0.38266973744904914,
+    "Choose an Equation from Given Information": 0.8064185907749838,
+    "Percent Discount": 0.419919244245733,
+    "Percents": 0.38352305038155804,
+    "Rate": 0.45231146005644773,
+    "Multiplication and Division Positive Decimals": 0.7596845923539565,
+    "Addition and Subtraction Integers": 0.6024326308168516,
+    "Addition and Subtraction Positive Decimals": 0.5758698235791135,
+    "Multiplication and Division Integers": 0.7839452726339947,
+    "Addition and Subtraction Fractions": 0.670846583598055,
+    "Reflection": 0.4160305136166951,
+    "Rotations": 0.14885494142032626,
+    "Translations": 0.5272771426504657,
+    "Area Irregular Figure": 0.4900429261561227,
+    "Area Parallelogram": 0.8703369806134326,
+    "Area Rectangle": 0.8451093778589087,
+    "Area Trapezoid": 0.7033715840897028,
+    "Area Triangle": 0.8375708947277193,
+    "Surface Area Cylinder": 0.3591631341232233,
+    "Surface Area Rectangular Prism": 0.5489040812404944,
+    "Volume Cylinder": 0.5802437842131069,
+    "Volume Rectangular Prism": 0.8672554521253538,
+    "Volume Sphere": 0.6250046961781806,
+    "Order of Operations +,-,/,* () positive reals": 0.5827906615173168,
+    "Order of Operations All": 0.6033385760995372,
+    "Equation Solving Two or Fewer Steps": 0.6827419630663091,
+    "Equation Solving More Than Two Steps": 0.7572740112453717,
+    "Angles - Obtuse, Acute, and Right": 0.5677321664375994,
+    "Greatest Common Factor": 0.7462026527807339,
+    "Write Linear Equation from Ordered Pairs": 0.5606282942224479,
+    "Write Linear Equation from Situation": 0.8915969335755421,
+    "Recognize Linear Pattern": 0.665114398900477,
+    "Write Linear Equation from Graph": 0.46399071674234244,
+    "Finding Slope From Situation": 0.6252199978855326,
+    "Finding Slope From Equation": 0.6995024712924028,
+    "Finding Slope from Ordered Pairs": 0.635654997709327,
+    "Distributive Property": 0.7501634270006814,
+    "Midpoint": 0.6649027260232693,
+    "Polynomial Factors": 0.6962785997251193,
+    "Recognize Quadratic Pattern": 0.650228797800954,
+    "Solving Systems of Linear Equations": 0.2099596221228665,
+    "Quadratic Formula to Solve Quadratic Equation": 0.40146631434273283,
+    "Parts of a Polyomial, Terms, Coefficient, Monomial, Exponent, Variable": 0.6553233678423563,
+    "Interpreting Coordinate Graphs ": 0.5904366651395514,
+    "Skill_367": 0.5600444066243612,
+    "Solving for a variable": 0.6446487452123092,
+    "Simplifying Expressions positive exponents": 0.5806054227970144,
+    "Solving Systems of Linear Equations by Graphing": 0.6771901983114162
+  },
+  "plots": {
+    "confusion_matrix": "C:\\Users\\riyap\\Downloads\\Ai-interview-system--main\\SmartRecall_AI\\reports\\figures\\model_confusion_matrix.png",
+    "roc_curve": "C:\\Users\\riyap\\Downloads\\Ai-interview-system--main\\SmartRecall_AI\\reports\\figures\\model_roc_curve.png",
+    "feature_importance": "C:\\Users\\riyap\\Downloads\\Ai-interview-system--main\\SmartRecall_AI\\reports\\figures\\model_feature_importance.png"
+  }
+}

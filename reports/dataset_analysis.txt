@@ -1,0 +1,102 @@
+================================================================================
+SMARTRECALL AI - DATASET INSPECTION & EXPLORATORY DATA ANALYSIS REPORT
+================================================================================
+
+1. RAW DATASET SUMMARY (ASSISTments Skill Builder 2009-2010)
+   File Path               : C:\Users\riyap\Downloads\Ai-interview-system--main\SmartRecall_AI\data\raw\skill_builder_data.csv
+   Total Rows              : 525,534
+   Total Columns           : 30
+   Exact Duplicate Rows    : 0
+   Duplicate (user, order) : 178,674 (multi-skill & repeated records)
+   Duplicate (user, order, skill_id) w/ non-null skill: 121,207
+   Unique Students (user_id): 4,217
+   Unique Skill IDs        : 123
+   Unique Skill Names      : 110
+   Unique Problems         : 26,688
+   Unique Order IDs        : 346,860
+   Raw Correctness Dist.   : {1: 357085, 0: 168449}
+   Negative Response Times : 8
+   Zero Response Times     : 4,678
+
+2. COLUMN SCHEMA & DATA TYPES
+   - order_id                 | dtype=int64      | missing=      0 ( 0.00%)
+   - assignment_id            | dtype=int64      | missing=      0 ( 0.00%)
+   - user_id                  | dtype=int64      | missing=      0 ( 0.00%)
+   - assistment_id            | dtype=int64      | missing=      0 ( 0.00%)
+   - problem_id               | dtype=int64      | missing=      0 ( 0.00%)
+   - original                 | dtype=int64      | missing=      0 ( 0.00%)
+   - correct                  | dtype=int64      | missing=      0 ( 0.00%)
+   - attempt_count            | dtype=int64      | missing=      0 ( 0.00%)
+   - ms_first_response        | dtype=int64      | missing=      0 ( 0.00%)
+   - tutor_mode               | dtype=str        | missing=      0 ( 0.00%)
+   - answer_type              | dtype=str        | missing=      0 ( 0.00%)
+   - sequence_id              | dtype=int64      | missing=      0 ( 0.00%)
+   - student_class_id         | dtype=int64      | missing=      0 ( 0.00%)
+   - position                 | dtype=int64      | missing=      0 ( 0.00%)
+   - type                     | dtype=str        | missing=      0 ( 0.00%)
+   - base_sequence_id         | dtype=int64      | missing=      0 ( 0.00%)
+   - skill_id                 | dtype=float64    | missing= 66,326 (12.62%)
+   - skill_name               | dtype=str        | missing= 78,690 (14.97%)
+   - teacher_id               | dtype=int64      | missing=      0 ( 0.00%)
+   - school_id                | dtype=int64      | missing=      0 ( 0.00%)
+   - hint_count               | dtype=int64      | missing=      0 ( 0.00%)
+   - hint_total               | dtype=int64      | missing=      0 ( 0.00%)
+   - overlap_time             | dtype=int64      | missing=      0 ( 0.00%)
+   - template_id              | dtype=int64      | missing=      0 ( 0.00%)
+   - answer_id                | dtype=float64    | missing=476,856 (90.74%)
+   - answer_text              | dtype=str        | missing= 94,784 (18.04%)
+   - first_action             | dtype=int64      | missing=      0 ( 0.00%)
+   - bottom_hint              | dtype=float64    | missing=445,627 (84.80%)
+   - opportunity              | dtype=int64      | missing=      0 ( 0.00%)
+   - opportunity_original     | dtype=float64    | missing= 76,314 (14.52%)
+
+3. IDENTIFIER & MODELING SUITABILITY ASSESSMENT
+   - Student Identifier    : user_id
+   - Concept Identifier    : skill_id, skill_name
+   - Correctness Label     : correct (binary: 1 = correct on first attempt, 0 = incorrect)
+   - Attempt Features      : attempt_count, hint_count, hint_total, bottom_hint, first_action, opportunity
+   - Ordering Information  : order_id (monotonically increasing interaction sequence ID per user)
+   - Timestamps            : NOT PRESENT in this CSV. Chronological order uses order_id; wall-clock
+                             time-since-learning is tracked at the application database level.
+   - Suitability           : HIGHLY SUITABLE for next-interaction correctness prediction using strictly
+                             prior historical student/concept features ordered by order_id.
+
+4. PREPROCESSING SUMMARY
+   Raw Rows                             : 525,534
+   Dropped (Missing skill_id)           : 66,326
+   Removed Duplicate (user, order, skill): 121,207
+   Final Cleaned Rows                   : 338,001
+   Cleaned Unique Students              : 4,163
+   Cleaned Unique Skills                : 123
+   Cleaned Unique Order IDs             : 283,105
+   Cleaned Overall Accuracy             : 65.33%
+
+5. EXPLORATORY DATA ANALYSIS FINDINGS
+   Student Interactions (median / mean / max): 23 / 81.2 / 1,295
+   Student Accuracy (mean / std / median)    : 61.91% / 26.43% / 66.67%
+   Response Time ms (median / mean)          : 21325 ms / 41253 ms
+   Attempt Count (mean / 95th pct)           : 1.40 / 3
+   Hint Used Rate (hint_count > 0)           : 14.71%
+
+   Lowest Accuracy Concepts (min 100 interactions):
+     * Rotations                                    : 13.58% (n=427)
+     * Solving Systems of Linear Equations          : 19.23% (n=234)
+     * Surface Area Cylinder                        : 31.57% (n=491)
+     * Percents                                     : 33.33% (n=117)
+     * Algebraic Solving                            : 36.76% (n=389)
+   Highest Accuracy Concepts (min 100 interactions):
+     * Scatter Plot                                 : 86.93% (n=1,859)
+     * Mode                                         : 87.59% (n=1,926)
+     * Congruence                                   : 89.44% (n=587)
+     * Area Parallelogram                           : 92.17% (n=115)
+     * Nets of 3D Figures                           : 95.00% (n=280)
+
+6. GENERATED EDA FIGURES
+   - correctness: C:\Users\riyap\Downloads\Ai-interview-system--main\SmartRecall_AI\reports\figures\eda_correctness.png
+   - student_performance: C:\Users\riyap\Downloads\Ai-interview-system--main\SmartRecall_AI\reports\figures\eda_student_performance.png
+   - concept_performance: C:\Users\riyap\Downloads\Ai-interview-system--main\SmartRecall_AI\reports\figures\eda_concept_performance.png
+   - attempt_distribution: C:\Users\riyap\Downloads\Ai-interview-system--main\SmartRecall_AI\reports\figures\eda_attempt_distribution.png
+   - hint_usage: C:\Users\riyap\Downloads\Ai-interview-system--main\SmartRecall_AI\reports\figures\eda_hint_usage.png
+   - response_time: C:\Users\riyap\Downloads\Ai-interview-system--main\SmartRecall_AI\reports\figures\eda_response_time.png
+   - learning_patterns: C:\Users\riyap\Downloads\Ai-interview-system--main\SmartRecall_AI\reports\figures\eda_learning_patterns.png
+================================================================================
